@@ -9,7 +9,7 @@ Personal developer portfolio website for Rama Subba Reddy, showcasing work exper
 - **Framework:** React 19, TypeScript, Vite
 - **Styling & UI:** Tailwind CSS, shadcn/ui (Radix UI), Lucide React
 - **Routing & State:** React Router DOM, TanStack React Query
-- **Deployment:** Vercel (via GitHub Actions)
+- **Deployment:** Cloudflare Workers static assets (via GitHub Actions)
 
 ## Features
 
@@ -63,7 +63,7 @@ npm run preview
 
 ```
 portfolio.therama.dev/
-├── .github/workflows/   # GitHub Actions deployment workflow (Vercel)
+├── .github/workflows/   # GitHub Actions deployment workflow (Cloudflare Workers)
 ├── public/              # Static assets (favicon, og images, robots.txt)
 ├── src/
 │   ├── components/      # Portfolio sections and shadcn/ui components
@@ -79,11 +79,9 @@ portfolio.therama.dev/
 
 ## Deployment
 
-Pushes to `main` (or manual `workflow_dispatch` triggers) run `.github/workflows/deploy.yml`, which builds and deploys the site to Vercel using the Vercel CLI and the following repository secrets:
-
-- `VERCEL_TOKEN`
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
+Pushes to `main` (or manual `workflow_dispatch` triggers) run `.github/workflows/deploy.yml`, which builds the site and
+deploys `dist/` as the `portfolio-therama-dev` Cloudflare Worker (`wrangler.jsonc`), served at
+`portfolio.therama.dev`. It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
 
 ## License
 
